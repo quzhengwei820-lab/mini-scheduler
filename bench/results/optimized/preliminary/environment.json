@@ -1,0 +1,88 @@
+{
+  "platform": "linux/arm64 in Colima, 4 vCPUs, 6052196 KiB RAM, shared host",
+  "control_plane": "kind v1.36.1 node, default CNI disabled, no kube-proxy",
+  "nodes": {
+    "count": 200,
+    "runtime": "KWOK v0.4.0",
+    "cpu": 64,
+    "memory": "512Gi",
+    "pods": 500,
+    "nvidia.com/gpu": 8
+  },
+  "schedulers": {
+    "mini": {
+      "source": "intermediate mini before queued node revalidation",
+      "schedulerName": "mini-scheduler",
+      "sha256": "540d3661bf291fcfa9ccf9cccea416f5e9ba0ada9987eb169dcc4bf6051d5009",
+      "bind_workers": 16,
+      "node_parallelism": 0
+    },
+    "volcano": {
+      "source": "volcano.sh/volcano@v1.11.2",
+      "schedulerName": "volcano",
+      "sha256": "a152ab209d9ca812d91f4784a7bce44b674cb638a18277233c66caa8f1e1bd3d",
+      "schedule_period": "1s"
+    },
+    "kube": {
+      "source": "kube-scheduler v1.36.1 from kind node",
+      "schedulerName": "bench-kube",
+      "sha256": "0598118032b5b5780fb1c0f3b79f295ac706dcd4294d2963ca1ea9f388b50b73",
+      "feature_gates": [
+        "GenericWorkload",
+        "GangScheduling"
+      ]
+    },
+    "baseline": {
+      "source": "mini-before.tar.gz, godel/cmd/godel-aio",
+      "schedulerName": "mini-scheduler",
+      "sha256": "bafcd5eaffb2de6f1fc5cb8cb80068b73f4e0d222f429f75c5412b6ff34b90f2"
+    }
+  },
+  "api_client": {
+    "qps": 1000,
+    "burst": 2000,
+    "submit_threads": 32,
+    "apf": "benchmark user exempt"
+  },
+  "rotation": {
+    "kind_node_memory_limit_mib": 1900,
+    "apiserver_gomemlimit": "768MiB",
+    "fresh_control_plane_each_round": true,
+    "prefill": 600,
+    "low_watermark": 400,
+    "chunk": 200,
+    "measurement_bind_indices": [
+      200,
+      1800
+    ],
+    "memory_events_max": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "memory_events_oom": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "memory_events_oom_kill": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "control_plane_restarts": 0
+  },
+  "go": "go1.26.2",
+  "backlog": {
+    "inference_rotations": 4,
+    "spot_checks": [
+      "train",
+      "flow1000",
+      "ark",
+      "mixed-gpu"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mini-gang-0
+  annotations:
+    mini-scheduler.io/gang: mini-gang
+    mini-scheduler.io/min-member: "2"
+spec:
+  schedulerName: mini-scheduler
+  containers:
+    - name: pause
+      image: registry.k8s.io/pause:3.7
+      resources:
+        requests:
+          cpu: 100m
+          memory: 16Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mini-gang-1
+  annotations:
+    mini-scheduler.io/gang: mini-gang
+    mini-scheduler.io/min-member: "2"
+spec:
+  schedulerName: mini-scheduler
+  containers:
+    - name: pause
+      image: registry.k8s.io/pause:3.7
+      resources:
+        requests:
+          cpu: 100m
+          memory: 16Mi

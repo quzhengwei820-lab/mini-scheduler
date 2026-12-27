@@ -1,0 +1,10 @@
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+clientConnection:
+  kubeconfig: /etc/kubernetes/admin.conf
+  qps: 1000
+  burst: 2000
+leaderElection:
+  leaderElect: false
+profiles:
+- schedulerName: bench-kube

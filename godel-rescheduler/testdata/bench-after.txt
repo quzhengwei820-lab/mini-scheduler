@@ -1,0 +1,46 @@
+goos: darwin
+goarch: arm64
+pkg: mini-scheduler/godel-rescheduler/pkg/godel-rescheduler
+cpu: Apple M5 Pro
+BenchmarkRescheduler/Snapshot-18         	    2644	     98002 ns/op	 1035452 B/op	     245 allocs/op
+BenchmarkRescheduler/Snapshot-18         	    3126	    102681 ns/op	 1035440 B/op	     245 allocs/op
+BenchmarkRescheduler/Snapshot-18         	    2667	     98711 ns/op	 1035440 B/op	     245 allocs/op
+BenchmarkRescheduler/Snapshot-18         	    2929	    104404 ns/op	 1035440 B/op	     245 allocs/op
+BenchmarkRescheduler/Snapshot-18         	    2593	    101500 ns/op	 1035440 B/op	     245 allocs/op
+BenchmarkRescheduler/OnePodChange-18     	    2684	    124981 ns/op	 1039370 B/op	     260 allocs/op
+BenchmarkRescheduler/OnePodChange-18     	    2385	    112199 ns/op	 1039371 B/op	     260 allocs/op
+BenchmarkRescheduler/OnePodChange-18     	    2588	    110341 ns/op	 1039373 B/op	     260 allocs/op
+BenchmarkRescheduler/OnePodChange-18     	    2620	    108141 ns/op	 1039370 B/op	     260 allocs/op
+BenchmarkRescheduler/OnePodChange-18     	    2766	    102549 ns/op	 1039372 B/op	     260 allocs/op
+BenchmarkRescheduler/LoadBalance-18      	      85	   3209741 ns/op	 3417850 B/op	   53959 allocs/op
+BenchmarkRescheduler/LoadBalance-18      	      78	   3239475 ns/op	 3415644 B/op	   53821 allocs/op
+BenchmarkRescheduler/LoadBalance-18      	      84	   3500233 ns/op	 3416468 B/op	   53873 allocs/op
+BenchmarkRescheduler/LoadBalance-18      	      79	   3167083 ns/op	 3416533 B/op	   53877 allocs/op
+BenchmarkRescheduler/LoadBalance-18      	      88	   3379670 ns/op	 3415257 B/op	   53797 allocs/op
+BenchmarkRescheduler/GPUBinPacking-18    	     441	    673326 ns/op	 1456409 B/op	    2292 allocs/op
+BenchmarkRescheduler/GPUBinPacking-18    	     442	    653336 ns/op	 1456409 B/op	    2292 allocs/op
+BenchmarkRescheduler/GPUBinPacking-18    	     444	    691288 ns/op	 1456410 B/op	    2292 allocs/op
+BenchmarkRescheduler/GPUBinPacking-18    	     363	    786131 ns/op	 1456408 B/op	    2292 allocs/op
+BenchmarkRescheduler/GPUBinPacking-18    	     396	    755937 ns/op	 1456409 B/op	    2292 allocs/op
+BenchmarkRescheduler/TopologyBinPacking-18         	     372	    888794 ns/op	 1413377 B/op	    2009 allocs/op
+BenchmarkRescheduler/TopologyBinPacking-18         	     400	    745997 ns/op	 1413376 B/op	    2009 allocs/op
+BenchmarkRescheduler/TopologyBinPacking-18         	     313	    957473 ns/op	 1413377 B/op	    2009 allocs/op
+BenchmarkRescheduler/TopologyBinPacking-18         	     289	    911622 ns/op	 1413377 B/op	    2009 allocs/op
+BenchmarkRescheduler/TopologyBinPacking-18         	     444	    872432 ns/op	 1413377 B/op	    2009 allocs/op
+BenchmarkRescheduler/EGPUBinPacking-18             	     288	    989131 ns/op	 1585723 B/op	    2119 allocs/op
+BenchmarkRescheduler/EGPUBinPacking-18             	     342	    968344 ns/op	 1585722 B/op	    2119 allocs/op
+BenchmarkRescheduler/EGPUBinPacking-18             	     296	   1078667 ns/op	 1585721 B/op	    2119 allocs/op
+BenchmarkRescheduler/EGPUBinPacking-18             	     278	   1026587 ns/op	 1585721 B/op	    2119 allocs/op
+BenchmarkRescheduler/EGPUBinPacking-18             	     313	    941197 ns/op	 1585721 B/op	    2119 allocs/op
+BenchmarkRescheduler/GPUDrainRetry-18              	      25	  12204900 ns/op	20495080 B/op	   10136 allocs/op
+BenchmarkRescheduler/GPUDrainRetry-18              	      22	  12123551 ns/op	20495074 B/op	   10136 allocs/op
+BenchmarkRescheduler/GPUDrainRetry-18              	      25	  11543005 ns/op	20495072 B/op	   10136 allocs/op
+BenchmarkRescheduler/GPUDrainRetry-18              	      26	  11208446 ns/op	20495062 B/op	   10136 allocs/op
+BenchmarkRescheduler/GPUDrainRetry-18              	      24	  11767931 ns/op	20495096 B/op	   10136 allocs/op
+BenchmarkRescheduler/EGPUDrain-18                  	     219	   1378023 ns/op	 2464445 B/op	    2740 allocs/op
+BenchmarkRescheduler/EGPUDrain-18                  	     224	   1325065 ns/op	 2464444 B/op	    2740 allocs/op
+BenchmarkRescheduler/EGPUDrain-18                  	     230	   1283873 ns/op	 2464442 B/op	    2740 allocs/op
+BenchmarkRescheduler/EGPUDrain-18                  	     225	   1340923 ns/op	 2464444 B/op	    2740 allocs/op
+BenchmarkRescheduler/EGPUDrain-18                  	     231	   1300197 ns/op	 2464444 B/op	    2740 allocs/op
+PASS
+ok  	mini-scheduler/godel-rescheduler/pkg/godel-rescheduler	13.061s

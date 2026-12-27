@@ -1,0 +1,70 @@
+{
+  "platform": "linux/arm64 in Colima, 4 vCPUs, 6052196 KiB RAM, shared host",
+  "control_plane": "kind v1.36.1 node, default CNI disabled, no kube-proxy",
+  "nodes": {
+    "count": 200,
+    "runtime": "KWOK v0.4.0",
+    "cpu": 64,
+    "memory": "512Gi",
+    "pods": 500,
+    "nvidia.com/gpu": 8
+  },
+  "schedulers": {
+    "mini": {
+      "source": "mini-scheduler/godel/cmd/godel-aio",
+      "schedulerName": "mini-scheduler",
+      "sha256": "8d61d3a54e771d958f3c25358ec345b5172f9865a1edf1f12f31d9c0db66e800",
+      "bind_workers": 16,
+      "node_parallelism": 0
+    }
+  },
+  "api_client": {
+    "qps": 1000,
+    "burst": 2000,
+    "submit_threads": 32,
+    "apf": "benchmark user exempt"
+  },
+  "kind_node_memory_limit_mib": 1900,
+  "apiserver_gomemlimit": "768MiB",
+  "control_planes": 1,
+  "rounds_per_scenario": 3,
+  "modes": [
+    "live"
+  ],
+  "order_by_round": [
+    [
+      "flow500",
+      "flow1000",
+      "ark",
+      "flow-topo",
+      "ark-topo",
+      "train"
+    ],
+    [
+      "ark",
+      "flow-topo",
+      "ark-topo",
+      "train",
+      "flow500",
+      "flow1000"
+    ],
+    [
+      "ark-topo",
+      "train",
+      "flow500",
+      "flow1000",
+      "ark",
+      "flow-topo"
+    ]
+  ],
+  "topology": {
+    "required": "tp/s2 via nodeSelector (application index modulo 2)",
+    "preferred": "tp/s1",
+    "s2_domains": 2,
+    "s1_per_s2": 10,
+    "nodes_per_s1": 10
+  },
+  "valid_trials": 18,
+  "excluded_trials": 1,
+  "verified_bindings": 16500
+}

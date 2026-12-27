@@ -1,0 +1,23 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  kubeProxyMode: "none"
+  disableDefaultCNI: true
+nodes:
+- role: control-plane
+featureGates:
+  GenericWorkload: true
+  GangScheduling: true
+runtimeConfig:
+  scheduling.k8s.io/v1alpha2: "true"
+kubeadmConfigPatches:
+- |
+  kind: ClusterConfiguration
+  apiServer:
+    extraEnvs:
+    - name: GOMEMLIMIT
+      value: "768MiB"
+  controllerManager:
+    extraArgs:
+    - name: node-monitor-grace-period
+      value: 30m

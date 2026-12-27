@@ -1,0 +1,122 @@
+{
+  "platform": "linux/arm64 in Colima, 4 vCPUs, 6052196 KiB RAM, shared host",
+  "control_plane": "kind v1.36.1 node, default CNI disabled, no kube-proxy",
+  "nodes": {
+    "count": 200,
+    "runtime": "KWOK v0.4.0",
+    "cpu": 64,
+    "memory": "512Gi",
+    "pods": 500,
+    "nvidia.com/gpu": 8
+  },
+  "schedulers": {
+    "mini": {
+      "source": "mini-scheduler/godel/cmd/godel-aio",
+      "schedulerName": "mini-scheduler",
+      "sha256": "8d61d3a54e771d958f3c25358ec345b5172f9865a1edf1f12f31d9c0db66e800",
+      "bind_workers": 16,
+      "node_parallelism": 0
+    },
+    "volcano": {
+      "source": "volcano.sh/volcano@v1.11.2",
+      "schedulerName": "volcano",
+      "sha256": "f36f198f8356654155e46a77811b797f3fa38ad4bd39f99c79acf5c38adec43d",
+      "schedule_period": "1s",
+      "config_sha256": "b414f715936700f1fa56f26d156897f326059cfd0e6887d12ce20f2f5473d337",
+      "actions": [
+        "enqueue",
+        "allocate",
+        "backfill"
+      ],
+      "tiers": [
+        [
+          "priority",
+          "gang",
+          "conformance"
+        ],
+        [
+          "overcommit",
+          "drf",
+          "predicates",
+          "proportion",
+          "nodeorder",
+          "binpack"
+        ]
+      ]
+    },
+    "kube": {
+      "source": "kube-scheduler v1.36.1 from kind node",
+      "schedulerName": "bench-kube",
+      "sha256": "0598118032b5b5780fb1c0f3b79f295ac706dcd4294d2963ca1ea9f388b50b73",
+      "feature_gates": [
+        "GenericWorkload",
+        "GangScheduling"
+      ],
+      "config_sha256": "b437cea9c73abd92d27e18f23a938f52bd625e9461852371461d9a338c07efc7"
+    }
+  },
+  "api_client": {
+    "qps": 1000,
+    "burst": 2000,
+    "submit_threads": 32,
+    "apf": "benchmark user exempt"
+  },
+  "go": "go1.26.2",
+  "kind_node_memory_limit_mib": 1900,
+  "apiserver_gomemlimit": "768MiB",
+  "control_planes": 1,
+  "rounds_per_scenario": 3,
+  "modes": [
+    "backlog",
+    "live"
+  ],
+  "kind_image_sha256": "3489c7674813ba5d8b1a9977baea8a6e553784dab7b84759d1014dbd78f7ebd5",
+  "kwok_image_sha256": "943221b5f0a75c81aa771d7e92996ef6a5c8d0d9482793aac5b5ae54a5894166",
+  "cases_in_order": [
+    "train",
+    "inference",
+    "mixed-gpu"
+  ],
+  "order_by_round": [
+    [
+      "mini",
+      "volcano",
+      "kube"
+    ],
+    [
+      "volcano",
+      "kube",
+      "mini"
+    ],
+    [
+      "kube",
+      "mini",
+      "volcano"
+    ]
+  ],
+  "warmup_seconds": 2,
+  "preflight": "Volcano could not create its config watcher at the initial inotify limit of 128. Repeated all four checks at 512 before collecting any timings.",
+  "fs_inotify_max_user_instances_during_trials": 512,
+  "health": {
+    "before": {
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "after_backlog": {
+      "max": 136,
+      "oom": 0,
+      "oom_kill": 0,
+      "control_plane_restarts": 0
+    },
+    "after_live": {
+      "max": 603,
+      "oom": 0,
+      "oom_kill": 0,
+      "control_plane_restarts": 0
+    }
+  },
+  "valid_trials": 54,
+  "excluded_trials": 1,
+  "verified_bindings": 54000
+}

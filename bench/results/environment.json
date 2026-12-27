@@ -1,0 +1,84 @@
+{
+  "platform": "linux/arm64 in Colima, 4 vCPUs, 6052196 KiB RAM, shared host",
+  "control_plane": "kind v1.36.1 node, default CNI disabled, no kube-proxy",
+  "nodes": {
+    "count": 200,
+    "runtime": "KWOK v0.4.0",
+    "cpu": 64,
+    "memory": "512Gi",
+    "pods": 500,
+    "nvidia.com/gpu": 8
+  },
+  "schedulers": {
+    "mini": {
+      "source": "mini-scheduler/godel/cmd/godel-aio",
+      "schedulerName": "mini-scheduler",
+      "sha256": "2d0e7cc2bbd7b502811c2f6b2dae71907d8160574e3e42b0ca3146ea4f829272"
+    },
+    "volcano": {
+      "source": "volcano.sh/volcano@v1.11.2",
+      "schedulerName": "volcano",
+      "sha256": "b540e9b601279c7c628b6e8f3766058b9d3dd0d984595d5d3b950adf8555de03"
+    },
+    "kube": {
+      "source": "kube-scheduler v1.36.1 from kind node",
+      "schedulerName": "bench-kube",
+      "sha256": "0598118032b5b5780fb1c0f3b79f295ac706dcd4294d2963ca1ea9f388b50b73"
+    }
+  },
+  "api_client": {
+    "qps": 1000,
+    "burst": 2000,
+    "stock": {
+      "qps": 5,
+      "burst": 10
+    },
+    "submit_threads": 32,
+    "apf": "benchmark user exempt"
+  },
+  "environments": {
+    "initial": {
+      "kind_node_memory_limit_mib": null,
+      "apiserver_gomemlimit": null,
+      "pressure_series": "preliminary/runs.jsonl"
+    },
+    "limited": {
+      "kind_node_memory_limit_mib": 1900,
+      "apiserver_gomemlimit": "768MiB",
+      "memory_events_max": 312983,
+      "oom_kill": 0,
+      "component_restarts_observed_in_pressure_round_3": [
+        "kube-controller-manager",
+        "default kube-scheduler (not the benchmark process)"
+      ]
+    },
+    "rotation": {
+      "kind_node_memory_limit_mib": 1900,
+      "apiserver_gomemlimit": "768MiB",
+      "fresh_control_plane_each_round": true,
+      "prefill": 600,
+      "low_watermark": 400,
+      "chunk": 200,
+      "measurement_bind_indices": [
+        200,
+        1800
+      ],
+      "memory_events_max": [
+        0,
+        0,
+        0
+      ],
+      "memory_events_oom": [
+        0,
+        0,
+        0
+      ],
+      "memory_events_oom_kill": [
+        0,
+        0,
+        0
+      ],
+      "control_plane_restarts": 0
+    }
+  }
+}

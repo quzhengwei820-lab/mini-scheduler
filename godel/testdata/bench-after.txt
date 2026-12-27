@@ -1,0 +1,48 @@
+goos: darwin
+goarch: arm64
+pkg: mini-scheduler/godel/pkg/godel-binder
+cpu: Apple M5 Pro
+BenchmarkBinderReconcile-4   	    3000	     97056 ns/op	   42801 B/op	      43 allocs/op
+BenchmarkBinderReconcile-4   	    3498	     87734 ns/op	   42800 B/op	      43 allocs/op
+BenchmarkBinderReconcile-4   	    3338	     86195 ns/op	   42800 B/op	      43 allocs/op
+BenchmarkBinderReconcile-4   	    3457	     92823 ns/op	   42800 B/op	      43 allocs/op
+BenchmarkBinderReconcile-4   	    3282	     90564 ns/op	   42800 B/op	      43 allocs/op
+PASS
+ok  	mini-scheduler/godel/pkg/godel-binder	2.297s
+goos: darwin
+goarch: arm64
+pkg: mini-scheduler/godel/pkg/godel-scheduler
+cpu: Apple M5 Pro
+BenchmarkCacheAndQueue-4   	    5307	     55724 ns/op	   10153 B/op	      15 allocs/op
+BenchmarkCacheAndQueue-4   	    5679	     52168 ns/op	   10152 B/op	      15 allocs/op
+BenchmarkCacheAndQueue-4   	    5607	     53650 ns/op	   10152 B/op	      15 allocs/op
+BenchmarkCacheAndQueue-4   	    5817	     52515 ns/op	   10152 B/op	      15 allocs/op
+BenchmarkCacheAndQueue-4   	    5883	     51711 ns/op	   10152 B/op	      15 allocs/op
+PASS
+ok  	mini-scheduler/godel/pkg/godel-scheduler	2.304s
+goos: darwin
+goarch: arm64
+pkg: mini-scheduler/godel/pkg/godel-scheduler/core/pod_scheduler
+cpu: Apple M5 Pro
+BenchmarkPrepareRank/CPU-4         	   23316	     11724 ns/op	    5157 B/op	      24 allocs/op
+BenchmarkPrepareRank/CPU-4         	   24948	     11721 ns/op	    5163 B/op	      24 allocs/op
+BenchmarkPrepareRank/CPU-4         	   25345	     11704 ns/op	    5158 B/op	      24 allocs/op
+BenchmarkPrepareRank/CPU-4         	   24819	     11799 ns/op	    5160 B/op	      24 allocs/op
+BenchmarkPrepareRank/CPU-4         	   25688	     11763 ns/op	    5158 B/op	      24 allocs/op
+BenchmarkPrepareRank/Topology-4    	   10000	     27783 ns/op	   54029 B/op	      57 allocs/op
+BenchmarkPrepareRank/Topology-4    	   10000	     27837 ns/op	   54029 B/op	      57 allocs/op
+BenchmarkPrepareRank/Topology-4    	   10000	     28310 ns/op	   54029 B/op	      57 allocs/op
+BenchmarkPrepareRank/Topology-4    	   10000	     27609 ns/op	   54029 B/op	      57 allocs/op
+BenchmarkPrepareRank/Topology-4    	   10000	     27599 ns/op	   54029 B/op	      57 allocs/op
+BenchmarkPrepareRank/GPU-4         	   12158	     24482 ns/op	   54062 B/op	     139 allocs/op
+BenchmarkPrepareRank/GPU-4         	   12200	     25877 ns/op	   54051 B/op	     139 allocs/op
+BenchmarkPrepareRank/GPU-4         	   12064	     24450 ns/op	   54092 B/op	     140 allocs/op
+BenchmarkPrepareRank/GPU-4         	   10000	     25019 ns/op	   54116 B/op	     141 allocs/op
+BenchmarkPrepareRank/GPU-4         	   10000	     26524 ns/op	   54116 B/op	     141 allocs/op
+BenchmarkPrepareRank/EGPU-4        	    4334	     69202 ns/op	   50023 B/op	      38 allocs/op
+BenchmarkPrepareRank/EGPU-4        	    4309	     66457 ns/op	   50025 B/op	      38 allocs/op
+BenchmarkPrepareRank/EGPU-4        	    4423	     67857 ns/op	   50015 B/op	      38 allocs/op
+BenchmarkPrepareRank/EGPU-4        	    4333	     66625 ns/op	   50023 B/op	      38 allocs/op
+BenchmarkPrepareRank/EGPU-4        	    4524	     66882 ns/op	   50010 B/op	      38 allocs/op
+PASS
+ok  	mini-scheduler/godel/pkg/godel-scheduler/core/pod_scheduler	7.955s
